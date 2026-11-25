@@ -50,10 +50,3 @@ $('reset').addEventListener('click',()=>viewer?.reset());$('wireframe').addEvent
 $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector('.comparison').requestFullscreen()}catch{toast('Fullscreen is unavailable in this browser.')}});
 $('viewport').addEventListener('keydown',e=>{if(!loaded||e.target!==$('viewport'))return;const actions={ArrowLeft:()=>viewer.orbit(-.12,0),ArrowRight:()=>viewer.orbit(.12,0),ArrowUp:()=>viewer.orbit(0,-.12),ArrowDown:()=>viewer.orbit(0,.12),'+':()=>viewer.zoom(.9),'=':()=>viewer.zoom(.9),'-':()=>viewer.zoom(1.1)};if(actions[e.key]){e.preventDefault();actions[e.key]()}});
 window.fomoInspect=()=>({selected:selected.id,loaded,duration:(selected.frames-1)/selected.playbackFps,time:frame/selected.playbackFps,playbackFps:selected.playbackFps,frame,videoFrame:Number(video.dataset.frame),modelFrame:viewer?.frame,modelTime:viewer?.mixer?.time,playing,camera:viewer?.camera.position.toArray(),wireframe:viewer?.wireframe});
-const heroVideo=$('hero-video');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let heroUserPaused=false;
-function toggleHero(){heroUserPaused=!heroVideo.paused;if(heroVideo.paused)heroVideo.play().catch(()=>{});else heroVideo.pause()}
-heroVideo.addEventListener('click',toggleHero);
-heroVideo.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggleHero()}});
-new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)heroVideo.pause();else if(!reduced.matches&&!heroUserPaused)heroVideo.play().catch(()=>{})},{threshold:.15}).observe(heroVideo);
