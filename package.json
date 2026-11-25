@@ -1,0 +1,1 @@
+{"name":"fomo-project-page","version":"1.0.0","private":true,"type":"module","scripts":{"build":"esbuild src/viewer.js --bundle --format=esm --minify --outfile=dist/viewer.js","preview":"python3 -m http.server 4173 --directory dist","test":"node scripts/test-browser.mjs"},"dependencies":{"three":"0.180.0"},"devDependencies":{"esbuild":"0.25.10","playwright":"1.55.1"}}
