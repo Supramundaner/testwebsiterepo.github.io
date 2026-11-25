@@ -81,6 +81,6 @@ Website: https://supramundaner.github.io/testwebsiterepo.github.io/
 
 Push changes to `main` to run `.github/workflows/pages.yml`. It installs the locked build dependencies, rebuilds the Three.js viewer, and deploys `dist/` to GitHub Pages. All asset URLs are relative, including the lazy-loaded viewer, so the site works beneath the repository path.
 
-If GitHub Pages has not been enabled yet, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**, then rerun the deployment workflow. The workflow requests automatic Pages enablement when the repository token has sufficient permission.
+If GitHub Pages has not been enabled yet, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**, then rerun the deployment workflow. The repository owner must enable Pages once; the workflow token cannot create a Pages site.
 
 The repository includes the website and animated demonstration assets. It contains no model training weights, checkpoints, or inference service.
